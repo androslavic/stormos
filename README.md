@@ -156,6 +156,26 @@ docker run -it stormos:bura
 
 Dočekat će te šahovnica, MOTD i puni StormOS terminal experience — `oluja`, `general`, `neofetch` i sve ostalo.
 
+### Docker Compose (lakši deployment)
+
+Ako želiš jednostavnije pokretanje i upravljanje kontejnerom, koristi `docker-compose.yml` iz root direktorija projekta:
+
+```bash
+# Build + pokretanje (foreground)
+docker compose up --build
+
+# Build + pokretanje u pozadini
+docker compose up --build -d
+
+# Ulaz u aktivni StormOS kontejner
+docker compose exec stormos /bin/bash --login
+
+# Zaustavljanje servisa
+docker compose down
+```
+
+Compose konfiguracija koristi named volume `stormos-home` za spremanje podataka korisnika `general` između restartova.
+
 #### Struktura Docker builda
 
 ```

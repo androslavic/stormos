@@ -1,0 +1,16 @@
+services:
+  stormos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stormos:bura
+    container_name: stormos
+    stdin_open: true
+    tty: true
+    working_dir: /home/general
+    command: ["/bin/bash", "--login"]
+    volumes:
+      - stormos-home:/home/general
+
+volumes:
+  stormos-home:
